@@ -128,6 +128,30 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const money = s => "$" + Number(s).toLocaleString("en-US", {minimumFractionDigits: 0, maximumFractionDigits: 0});
 const money2 = s => "$" + Number(s).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 let R, sel = 0;
+const STATIC = !!window.OA_STATIC;
+// Same matching as oa/server.py quote_spans: whitespace and '>' reply markers
+// between words are tolerated, nothing else.
+function quoteSpans(text, quote) {
+  const words = (quote || "").split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(words.map(esc).join("(?:\\s+(?:>[ \\t]?)*\\s*)"), "g");
+  const out = []; let m;
+  while ((m = re.exec(text)) !== null) { out.push([m.index, m.index + m[0].length]); if (!m[0].length) re.lastIndex++; }
+  return out;
+}
+async function getMessage(id, q) {
+  if (!STATIC) {
+    const r = await fetch(`/api/message?id=${encodeURIComponent(id)}&q=${encodeURIComponent(q)}`);
+    return r.ok ? r.json() : null;
+  }
+  const r = await fetch(`messages/${id.split("/").map(encodeURIComponent).join("/")}.json`);
+  if (!r.ok) return null;
+  const m = await r.json();
+  m.spans = q ? quoteSpans(m.raw, q) : [];
+  m.body_spans = q && !m.spans.length ? quoteSpans(m.body, q) : [];
+  return m;
+}
 const clean = s => String(s || "").replace(/^\s*estimate:\s*/i, "").replace(/[.\s]+$/, "");
 
 function quoteBtn(e) {
@@ -221,9 +245,8 @@ function wireQuotes(root) { root.querySelectorAll(".q").forEach(b => b.onclick =
 function show(title, html) { $("#dlgTitle").textContent = title; $("#dlgBody").innerHTML = html; $("#dlg").showModal(); }
 
 async function openMessage(id, q) {
-  const r = await fetch(`/api/message?id=${encodeURIComponent(id)}&q=${encodeURIComponent(q)}`);
-  if (!r.ok) return show(id, '<p class="warn">Message not found.</p>');
-  const m = await r.json();
+  const m = await getMessage(id, q);
+  if (!m) return show(id, '<p class="warn">Message not found.</p>');
   let text = m.raw, spans = m.spans;
   if (q && !spans.length && m.body_spans.length) { text = m.body; spans = m.body_spans; }
   let html = "", at = 0;
@@ -261,7 +284,7 @@ function md(src) {
 }
 
 async function openArtifact(id) {
-  const r = await fetch(`/api/artifact?id=${encodeURIComponent(id)}`);
+  const r = await fetch(STATIC ? `artifacts/${encodeURIComponent(id)}.md` : `/api/artifact?id=${encodeURIComponent(id)}`);
   const t = await r.text();
   show(`artifacts/${id}.md`, `<div class="md">${md(t)}</div>`);
   const tmp = document.createElement("textarea");
@@ -271,7 +294,7 @@ async function openArtifact(id) {
 
 $("#dlgClose").onclick = () => $("#dlg").close();
 
-fetch("/api/report").then(r => r.ok ? r.json() : Promise.reject(r)).then(rep => {
+fetch(STATIC ? "report.json" : "/api/report").then(r => r.ok ? r.json() : Promise.reject(r)).then(rep => {
   R = rep; renderHero(); renderRows(); renderDetail(); renderLower();
 }).catch(() => { $("#sub").textContent = "No report yet. Run the pipeline first: ./run.sh"; });
 </script>

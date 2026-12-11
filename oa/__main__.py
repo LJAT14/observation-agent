@@ -10,6 +10,7 @@
   check-artifact <md>  check one draft's citations without moving it (hook)
   check-artifacts      validate every citation in output/artifacts/*.md
   finalize             write output/report.md, copy run log
+  export               static dashboard in docs/ for GitHub Pages (also run by finalize)
   serve [port]         dashboard on http://127.0.0.1:8765
   status               where the run stands
 """
@@ -146,6 +147,12 @@ def main(argv: list[str]) -> int:
             f.write(report.markdown(rep))
         log("finalize", artifacts=rep["artifacts"])
         shutil.copy(LOG, os.path.join(OUT, "run.log"))
+        from . import export
+        log("export", **export.export(DB, OUT, CORPUS, os.path.join(ROOT, "docs")))
+
+    elif cmd == "export":
+        from . import export
+        log("export", **export.export(DB, OUT, CORPUS, os.path.join(ROOT, "docs")))
 
     elif cmd == "serve":
         from . import server

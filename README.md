@@ -9,7 +9,7 @@ it all on a local dashboard. Claude Code is the runtime; no API keys.
 ```
 ./run.sh                    # tests, then `claude -p /observe`, then the dashboard
 ./bin/py -m oa serve         # dashboard only: http://127.0.0.1:8765
-./bin/py -m pytest -q        # 50 tests, no model
+./bin/py -m pytest -q        # 63 tests, no model
 ```
 
 Inside an interactive Claude Code session the same run is just `/observe`.
@@ -17,6 +17,10 @@ Re-running against an unchanged corpus skips everything already done: ingest is
 keyed by a corpus fingerprint, observations by batch content hash, synthesis by
 digest hash plus the synthesizer prompt, drafts by opportunity input hash plus
 the drafter prompt. Editing an agent's prompt re-runs only that agent's step.
+
+Online copy of the dashboard (no install): the `finalize` step also writes a
+static export to `docs/`, published with GitHub Pages. Every number and quote
+clicks through to the raw email exactly as on the local server.
 
 ## Who does what
 

@@ -316,3 +316,21 @@ def test_superseded_drafts_are_moved_aside_not_deleted(tmp_path):
     assert assemble.retire_superseded(rep, str(art)) == ["old-name"]
     assert os.listdir(art / "superseded") == ["old-name.md"]
     assert (art / "current.md").exists()
+
+
+def test_static_export_has_every_message_the_page_can_open(db, tmp_path):
+    from oa import export
+    out = tmp_path / "out"
+    (out / "artifacts").mkdir(parents=True)
+    rep = run(db, tmp_path, [proc()])
+    rep["artifacts"] = ["nominations"]
+    rep["corpus"] = {**STATS, "undated_detail": {"bob/sent/5": "missing"}}
+    (out / "report.json").write_text(json.dumps(rep), encoding="utf-8")
+    (out / "artifacts" / "nominations.md").write_text("# hi", encoding="utf-8")
+    docs = tmp_path / "docs"
+    res = export.export(db, str(out), FIX, str(docs))
+    assert res == {"messages": 4, "artifacts": 1}   # 3 matched/evidence + 1 undated
+    assert "window.OA_STATIC = true" in (docs / "index.html").read_text(encoding="utf-8")
+    m = json.loads((docs / "messages" / "alice" / "inbox" / "1.json").read_text(encoding="utf-8"))
+    assert "Katy meter" in m["raw"] and m["copies"] == ["bob/sent/1"]
+    assert (docs / ".nojekyll").exists()
