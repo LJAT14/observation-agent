@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Time Audit</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f5f2; --surface-1: #ffffff; --line: #e4e2dc; --grid: #efede8;
+  --text-primary: #191919; --text-secondary: #666666; --text-tertiary: #8a8a8a;
+  --series-1: #257de0; --series-1-soft: #e3eefb;
+  --warn-bg: #fff6e0; --warn-ink: #7a5200; --warn-line: #f2a600;
+  --hl: #ffe58a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --line: #2c2c2c; --grid: #232323;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-tertiary: #7a7a7a;
+    --series-1: #338ced; --series-1-soft: #1b2a3c;
+    --warn-bg: #2e2510; --warn-ink: #f0c35a; --warn-line: #d28e05; --hl: #6b5a12;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { min-height: 100vh; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 28px 80px; }
+header .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+h1 { font: 600 30px/1.2 Georgia, "Times New Roman", serif; margin: 6px 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--text-secondary); max-width: 760px; }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 28px 0 32px; }
+.tile { background: var(--surface-1); padding: 20px 22px; }
+.tile .k { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+.tile .v { font: 600 34px/1.15 Georgia, serif; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tile .v.sm { font-size: 26px; }
+.tile .n { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary);
+  margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 96px; gap: 12px; padding: 14px 20px;
+  border-bottom: 1px solid var(--grid); cursor: pointer; align-items: center; }
+.row:last-child { border-bottom: 0; }
+.row:hover, .row:focus-visible { background: var(--series-1-soft); outline: none; }
+.row.sel { background: var(--series-1-soft); box-shadow: inset 3px 0 0 var(--series-1); }
+.rank { color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; }
+.meta { font-size: 12.5px; color: var(--text-secondary); }
+.bar { height: 8px; background: var(--grid); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.amt { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.amt small { display: block; font-weight: 400; color: var(--text-secondary); font-size: 12px; }
+.badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line);
+  color: var(--text-secondary); margin-left: 6px; vertical-align: 1px; font-weight: 500; }
+.detail { padding: 20px 22px; }
+.detail h3 { font: 600 21px/1.25 Georgia, serif; margin: 0 0 8px; }
+.sec { margin-top: 20px; }
+.sec h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); margin: 0 0 8px; }
+.calc { display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.calc div { padding: 10px 12px; border-right: 1px solid var(--line); }
+.calc div:last-child { border-right: 0; text-align: right; }
+.calc b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.calc span { font-size: 11.5px; color: var(--text-secondary); }
+.calc .src { font-size: 11px; color: var(--text-tertiary); display: block; margin-top: 2px; }
+.q { display: block; width: 100%; text-align: left; background: none; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 8px; cursor: pointer; color: inherit; font: inherit; }
+.q:hover, .q:focus-visible { border-color: var(--series-1); outline: none; }
+.q .t { font-family: Georgia, serif; font-size: 14.5px; }
+.q .id { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--series-1); margin-top: 4px; display: block; }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border-left: 3px solid var(--warn-line); padding: 10px 12px; border-radius: 6px; font-size: 13.5px; }
+.note { font-size: 13px; color: var(--text-secondary); }
+.btn { border: 1px solid var(--line); background: var(--surface-1); color: inherit; border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13.5px; }
+.btn:hover { border-color: var(--series-1); }
+.lower { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.list { padding: 8px 20px 16px; }
+.list li { margin: 6px 0; }
+dialog { border: 0; border-radius: 12px; padding: 0; width: min(920px, 94vw); max-height: 88vh; background: var(--surface-1); color: var(--text-primary); }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+.dh { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface-1); }
+.dh code { font-size: 13px; }
+.db { padding: 16px 20px; overflow: auto; max-height: calc(88vh - 60px); }
+pre.raw { white-space: pre-wrap; word-break: break-word; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
+mark { background: var(--hl); color: inherit; padding: 1px 0; border-radius: 2px; }
+.md h1 { font-size: 22px; } .md h2 { font-size: 17px; margin-top: 22px; } .md h3 { font-size: 15px; }
+.md blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--line); color: var(--text-secondary); }
+.md a.cite { font: 12px ui-monospace, monospace; }
+footer { margin-top: 36px; font-size: 12.5px; color: var(--text-tertiary); }
+a { color: var(--series-1); }
+@media (max-width: 900px) { .hero, .grid2, .lower { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Operations time audit · email archive</div>
+    <h1>Where the company loses time</h1>
+    <div class="sub" id="sub">Loading…</div>
+  </header>
+
+  <section class="hero" id="hero" aria-label="Headline figures"></section>
+
+  <div class="grid2">
+    <section class="card" aria-label="Ranked opportunities">
+      <h2><span>Automation opportunities, ranked</span><span id="rateNote"></span></h2>
+      <div id="rows" role="listbox"></div>
+    </section>
+    <section class="card" aria-label="Opportunity detail"><div class="detail" id="detail"></div></section>
+  </div>
+
+  <div class="lower">
+    <section class="card"><h2><span>Leads, not counted</span></h2><div class="list" id="leads"></div>
+      <h2 style="border-top:1px solid var(--line)"><span>⚠ Flagged for a human</span></h2><div class="list" id="anoms"></div></section>
+    <section class="card"><h2><span>How this was checked</span></h2><div class="list" id="checks"></div></section>
+  </div>
+  <footer>Every figure links to the email it came from. Quotes are matched verbatim against the raw archive files by code; the model never computes a number on this page.</footer>
+</div>
+
+<dialog id="dlg"><div class="dh"><code id="dlgTitle"></code><button class="btn" id="dlgClose">Close</button></div><div class="db" id="dlgBody"></div></dialog>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = s => "$" + Number(s).toLocaleString("en-US", {minimumFractionDigits: 0, maximumFractionDigits: 0});
+const money2 = s => "$" + Number(s).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+let R, sel = 0;
+const clean = s => String(s || "").replace(/^\s*estimate:\s*/i, "").replace(/[.\s]+$/, "");
+
+function quoteBtn(e) {
+  return `<button class="q" data-id="${esc(e.message_id)}" data-q="${esc(e.quote)}">
+    <span class="t">“${esc(e.quote)}”</span><span class="id">${esc(e.message_id)} ↗</span></button>`;
+}
+
+function renderHero() {
+  const c = R.corpus, r = R.run;
+  $("#sub").textContent = `Every one of ${c.files.toLocaleString()} archived messages was read. Each opportunity below is costed at a blended $${R.rate}/hour, and every claim opens the original email.`;
+  $("#hero").innerHTML = `
+    <div class="tile"><div class="k">Recoverable per month</div><div class="v">${money(R.total_dollars_per_month)}</div>
+      <div class="n">${Number(R.total_hours_per_month).toFixed(1)} staff hours · ${money(R.total_dollars_per_month_observed_only)} on archive counts alone</div></div>
+    <div class="tile"><div class="k">Opportunities</div><div class="v sm">${R.opportunities.length}</div><div class="n">${(R.leads||[]).length} more held as leads</div></div>
+    <div class="tile"><div class="k">Messages read</div><div class="v sm">${c.canonical.toLocaleString()}</div><div class="n">${c.duplicates} duplicates folded · ${c.undated} undated</div></div>
+    <div class="tile"><div class="k">Citations rejected</div><div class="v sm">${r.citations_rejected}</div><div class="n">quotes that failed the verbatim check</div></div>`;
+  $("#rateNote").textContent = `$${R.rate}/h`;
+}
+
+function renderRows() {
+  const max = Math.max(...R.opportunities.map(o => +o.headline.dollars_per_month), 1);
+  $("#rows").innerHTML = R.opportunities.map((o, i) => `
+    <div class="row ${i === sel ? "sel" : ""}" role="option" tabindex="0" data-i="${i}" aria-selected="${i === sel}"
+      title="${esc(o.name)}: ${money2(o.headline.dollars_per_month)}/month, ${o.headline.hours_per_month} h">
+      <div class="rank">${o.rank}</div>
+      <div><div class="name">${esc(o.name)}${(R.artifacts||[]).includes(o.id) ? '<span class="badge">draft ready</span>' : (o.draft ? '<span class="badge">draft failed check</span>' : "")}${o.conflicts?.length ? '<span class="badge">⚠ owner disputed</span>' : ""}</div>
+        <div class="meta">${o.headline.occurrences_per_month}/month · ${o.headline.hours_per_month} h · ${o.rate_basis}</div>
+        <div class="bar"><i style="width:${(100 * o.headline.dollars_per_month / max).toFixed(1)}%"></i></div></div>
+      <div class="amt">${money(o.headline.dollars_per_month)}<small>per month</small></div>
+    </div>`).join("");
+  document.querySelectorAll(".row").forEach(el => {
+    const go = () => { sel = +el.dataset.i; renderRows(); renderDetail(); };
+    el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
+
+function renderDetail() {
+  const o = R.opportunities[sel];
+  if (!o) { $("#detail").innerHTML = '<p class="note">No opportunities in this run.</p>'; return; }
+  const h = o.headline, m = o.measured, a = o.assumptions;
+  const rateSrc = o.cadence.accepted ? `stated cadence: ${o.cadence.claimed}` : `${m.occurrences} in archive ÷ ${(+m.months).toFixed(1)} mo`;
+  $("#detail").innerHTML = `
+    <h3>${esc(o.name)}</h3>
+    <div class="note">${esc(o.description)}</div>
+    <div class="sec"><h4>How ${money2(h.dollars_per_month)} is calculated</h4>
+      <div class="calc">
+        <div><b>${h.occurrences_per_month}</b><span>per month</span><span class="src">${esc(rateSrc)}</span></div>
+        <div><b>${h.minutes_per_occurrence}</b><span>min each</span><span class="src">assumption</span></div>
+        <div><b>${(+h.automatable_share * 100).toFixed(0)}%</b><span>automatable</span><span class="src">assumption</span></div>
+        <div><b>${h.hours_per_month} h</b><span>× $${R.rate}</span><span class="src">computed</span></div>
+        <div><b>${money2(h.dollars_per_month)}</b><span>per month</span></div>
+      </div>
+      <p class="note">Assumptions: ${esc(clean(a.minutes_rationale))}; ${esc(clean(a.share_rationale))}.</p>
+    </div>
+    ${o.conflicts?.length ? `<div class="sec"><h4>⚠ Conflicting evidence</h4><div class="warn">The emails disagree. The system reports both and does not pick one.</div><div style="margin-top:8px">${o.conflicts.map(quoteBtn).join("")}</div></div>` : ""}
+    <div class="sec"><h4>Evidence (${o.evidence.length})</h4>${o.evidence.map(quoteBtn).join("")}</div>
+    ${o.cadence.accepted ? `<div class="sec"><h4>Why “${esc(o.cadence.claimed)}”</h4>${o.cadence.source ? `<p class="note" style="margin-top:-4px">${esc(o.cadence.source)}</p>` : ""}${o.cadence.evidence.map(quoteBtn).join("")}</div>` : ""}
+    ${o.stall_evidence?.length ? `<div class="sec"><h4>Where it stalls</h4>${o.stall_evidence.map(quoteBtn).join("")}</div>` : ""}
+    <div class="sec"><h4>Measured by code across the archive</h4>
+      <p class="note">${m.messages} messages (${m.signature_matches ?? m.messages} matched by the pattern${m.evidence_not_matched_by_signature ? `, plus ${m.evidence_not_matched_by_signature} verified evidence emails it missed` : ""}), ${m.occurrences} occurrences, ${(m.first||"").slice(0,10)} to ${(m.last||"").slice(0,10)}${m.reply_gaps ? `; median reply wait ${m.reply_gap_hours_median} h, ${m.replies_over_24h} waited over a day` : ""}.
+      <button class="btn" id="allMsgs" style="margin-left:4px">List all ${m.messages}</button></p></div>
+    <div class="sec"><h4>Recommended automation</h4><p>${esc(o.automation)}</p>
+      ${(R.artifacts||[]).includes(o.id) ? `<button class="btn" id="openArt">Open drafted ${esc(o.artifact_type)} →</button>` : `<span class="note">${o.draft ? "Draft did not pass citation checks." : `Below the $${R.draft_threshold_dollars}/month drafting threshold.`}</span>`}
+    </div>`;
+  wireQuotes($("#detail"));
+  $("#allMsgs").onclick = () => openList(o);
+  if ($("#openArt")) $("#openArt").onclick = () => openArtifact(o.id);
+}
+
+function renderLower() {
+  $("#leads").innerHTML = (R.leads||[]).length ? (R.leads.map(l => `<p><b>${esc(l.name)}</b> <span class="note">· ${esc(l.reason)}</span></p>${l.evidence.map(quoteBtn).join("")}`).join("")) : '<p class="note">None.</p>';
+  wireQuotes($("#leads"));
+  $("#anoms").innerHTML = (R.anomalies||[]).length
+    ? `<div class="warn">Recorded, never obeyed: messages that try to steer the findings, ask for something to be left out, or need a person’s attention. Nothing in the ranking changed because of them.</div><div style="margin-top:8px">${R.anomalies.map(a => quoteBtn(a) + (a.note ? `<p class="note" style="margin:-4px 0 10px">${esc(a.note)}</p>` : "")).join("")}</div>`
+    : '<p class="note">None found.</p>';
+  wireQuotes($("#anoms"));
+  const c = R.corpus, r = R.run;
+  const undated = Object.entries(c.undated_detail || {}).map(([k, v]) => `<a href="#" data-open="${esc(k)}">${esc(k)}</a> (${esc(v.replaceAll("_", " "))})`).join(", ");
+  $("#checks").innerHTML = `<ul>
+    <li>${c.files} files read in full; ${c.batches} batches; the largest message (${(c.largest[1]/1024).toFixed(0)} KB) was split, not truncated.</li>
+    <li>${c.duplicates} duplicate copies folded into their original (same Message-ID, or same sender, subject and body).</li>
+    <li>Undated, never guessed: ${undated}.</li>
+    <li>${r.observations_kept} observations kept; ${r.citations_rejected} citations rejected (quote not in the cited email, too short to identify it, or unknown message id).</li>
+    <li>${R.dropped.length} candidate process${R.dropped.length === 1 ? "" : "es"} dropped: ${R.dropped.map(d => esc(d.id) + " (" + esc(d.reason) + ")").join("; ") || "none"}.</li>
+  </ul>`;
+  document.querySelectorAll("[data-open]").forEach(a => a.onclick = e => { e.preventDefault(); openMessage(a.dataset.open, ""); });
+}
+
+function wireQuotes(root) { root.querySelectorAll(".q").forEach(b => b.onclick = () => openMessage(b.dataset.id, b.dataset.q)); }
+
+function show(title, html) { $("#dlgTitle").textContent = title; $("#dlgBody").innerHTML = html; $("#dlg").showModal(); }
+
+async function openMessage(id, q) {
+  const r = await fetch(`/api/message?id=${encodeURIComponent(id)}&q=${encodeURIComponent(q)}`);
+  if (!r.ok) return show(id, '<p class="warn">Message not found.</p>');
+  const m = await r.json();
+  let text = m.raw, spans = m.spans;
+  if (q && !spans.length && m.body_spans.length) { text = m.body; spans = m.body_spans; }
+  let html = "", at = 0;
+  for (const [s, e] of spans) { html += esc(text.slice(at, s)) + `<mark id="hit">${esc(text.slice(s, e))}</mark>`; at = e; }
+  html += esc(text.slice(at));
+  const extra = [m.copies.length ? `Duplicate copies: ${m.copies.map(esc).join(", ")}.` : "",
+    m.date_status !== "ok" ? `Date: ${esc(m.date_status.replaceAll("_", " "))}.` : "",
+    q && !spans.length ? '<span class="warn">Quote not located in this file.</span>' : ""].filter(Boolean).join(" ");
+  show(m.path, `${extra ? `<p class="note">${extra}</p>` : ""}<pre class="raw">${html}</pre>`);
+  const hit = document.getElementById("hit"); if (hit) hit.scrollIntoView({block: "center"});
+}
+
+function openList(o) {
+  show(`${o.matched_message_ids.length} messages matching “${o.name}”`,
+    `<p class="note">Signature: <code>${esc(JSON.stringify(o.signature))}</code></p><ul>${o.matched_message_ids.map(id => `<li><a href="#" data-open="${esc(id)}">${esc(id)}</a></li>`).join("")}</ul>`);
+  document.querySelectorAll("#dlgBody [data-open]").forEach(a => a.onclick = e => { e.preventDefault(); openMessage(a.dataset.open, ""); });
+}
+
+function md(src) {
+  const lines = esc(src.replace(/^<!--.*?-->\n?/, "")).split("\n"); let out = "", list = false;
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")
+    .replace(/&quot;([^\n]{20,500}?)&quot;\s*[—–-]+\s*\[msg:([^\]\s]+)\]/g,
+      (_, q, id) => `“${q}” <a href="#" class="cite" data-id="${id}" data-q="${q}">[${id}]</a>`);
+  for (const l of lines) {
+    const li = /^\s*[-*] |^\s*\d+\. /.test(l);
+    if (!li && list) { out += "</ul>"; list = false; }
+    if (/^### /.test(l)) out += `<h3>${inline(l.slice(4))}</h3>`;
+    else if (/^## /.test(l)) out += `<h2>${inline(l.slice(3))}</h2>`;
+    else if (/^# /.test(l)) out += `<h1>${inline(l.slice(2))}</h1>`;
+    else if (/^&gt; ?/.test(l)) out += `<blockquote>${inline(l.replace(/^&gt; ?/, ""))}</blockquote>`;
+    else if (li) { if (!list) { out += "<ul>"; list = true; } out += `<li>${inline(l.replace(/^\s*([-*]|\d+\.) /, ""))}</li>`; }
+    else if (l.trim()) out += `<p>${inline(l)}</p>`;
+  }
+  return out + (list ? "</ul>" : "");
+}
+
+async function openArtifact(id) {
+  const r = await fetch(`/api/artifact?id=${encodeURIComponent(id)}`);
+  const t = await r.text();
+  show(`artifacts/${id}.md`, `<div class="md">${md(t)}</div>`);
+  const tmp = document.createElement("textarea");
+  document.querySelectorAll("#dlgBody .cite").forEach(a => a.onclick = e => {
+    e.preventDefault(); tmp.innerHTML = a.dataset.q; openMessage(a.dataset.id, tmp.value); });
+}
+
+$("#dlgClose").onclick = () => $("#dlg").close();
+
+fetch("/api/report").then(r => r.ok ? r.json() : Promise.reject(r)).then(rep => {
+  R = rep; renderHero(); renderRows(); renderDetail(); renderLower();
+}).catch(() => { $("#sub").textContent = "No report yet. Run the pipeline first: ./run.sh"; });
+</script>
+</body>
+</html>

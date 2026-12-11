@@ -1,0 +1,97 @@
+{"t": "2026-12-10T05:40:06", "event": "ingest", "seconds": 6.91, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": false}
+{"t": "2026-12-10T05:40:06", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 39}
+{"t": "2026-12-10T08:46:01", "event": "ingest", "seconds": 0.33, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T08:46:02", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 39}
+{"t": "2026-12-10T08:46:32", "event": "validate", "batch": "0459f42a87bc4cbe", "kept": 4, "rejected": 0}
+{"t": "2026-12-10T08:46:38", "event": "validate", "batch": "c43ea759aeddba1b", "kept": 6, "rejected": 0}
+{"t": "2026-12-10T08:46:41", "event": "validate", "batch": "c91fce4d14337439", "kept": 33, "rejected": 1}
+{"t": "2026-12-10T08:46:45", "event": "validate", "batch": "94e76e9fc3a825a7", "kept": 32, "rejected": 3}
+{"t": "2026-12-10T08:46:47", "event": "validate", "batch": "8a122f8d1e562d32", "kept": 32, "rejected": 2}
+{"t": "2026-12-10T08:46:54", "event": "validate", "batch": "e01208baf64a5f93", "kept": 37, "rejected": 0}
+{"t": "2026-12-10T08:46:58", "event": "validate", "batch": "ccf7a00a44afd2d5", "kept": 37, "rejected": 0}
+{"t": "2026-12-10T08:47:05", "event": "validate", "batch": "3dbbaca14061f16f", "kept": 39, "rejected": 1}
+{"t": "2026-12-10T08:47:09", "event": "validate", "batch": "8a122f8d1e562d32", "kept": 33, "rejected": 1}
+{"t": "2026-12-10T08:47:45", "event": "validate", "batch": "ec5fc8b5dc554605", "kept": 32, "rejected": 0}
+{"t": "2026-12-10T08:47:45", "event": "validate", "batch": "6670c2e5f2ebad6a", "kept": 33, "rejected": 1}
+{"t": "2026-12-10T08:47:47", "event": "validate", "batch": "a1bce0d8df7361f5", "kept": 38, "rejected": 0}
+{"t": "2026-12-10T08:47:48", "event": "validate", "batch": "46e5b7ddc9732622", "kept": 26, "rejected": 2}
+{"t": "2026-12-10T08:47:54", "event": "validate", "batch": "a7a6158dcc238f0c", "kept": 38, "rejected": 0}
+{"t": "2026-12-10T08:47:55", "event": "validate_failed", "batch": "331805f1dd234659", "error": "Invalid control character at: line 26 column 132 (char 7249)"}
+{"t": "2026-12-10T08:47:57", "event": "validate", "batch": "15f12239bd4310e0", "kept": 35, "rejected": 0}
+{"t": "2026-12-10T08:48:09", "event": "validate", "batch": "6670c2e5f2ebad6a", "kept": 33, "rejected": 0}
+{"t": "2026-12-10T08:48:21", "event": "validate", "batch": "331805f1dd234659", "kept": 41, "rejected": 0}
+{"t": "2026-12-10T08:48:26", "event": "validate", "batch": "b72fc55b7f92757a", "kept": 43, "rejected": 0}
+{"t": "2026-12-10T08:48:59", "event": "validate", "batch": "b44bdcbf4e5bec81", "kept": 18, "rejected": 0}
+{"t": "2026-12-10T08:49:00", "event": "validate", "batch": "159b816b686a7c54", "kept": 31, "rejected": 1}
+{"t": "2026-12-10T08:49:01", "event": "validate", "batch": "672785410014a7c7", "kept": 13, "rejected": 0}
+{"t": "2026-12-10T08:49:01", "event": "validate", "batch": "a1964900bfe2df2d", "kept": 22, "rejected": 0}
+{"t": "2026-12-10T08:49:04", "event": "validate", "batch": "555d5e38fcca6871", "kept": 23, "rejected": 0}
+{"t": "2026-12-10T08:49:05", "event": "validate", "batch": "b6f21c9e64d9cb00", "kept": 28, "rejected": 0}
+{"t": "2026-12-10T08:49:15", "event": "validate", "batch": "61d7df93f9542ec7", "kept": 27, "rejected": 0}
+{"t": "2026-12-10T08:49:18", "event": "validate", "batch": "bd75d43fc31dd839", "kept": 30, "rejected": 0}
+{"t": "2026-12-10T10:21:51", "event": "ingest", "seconds": 0.51, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T10:21:51", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 15}
+{"t": "2026-12-10T10:22:22", "event": "validate", "batch": "6230d39089e34064", "kept": 29, "rejected": 2}
+{"t": "2026-12-10T10:22:25", "event": "validate", "batch": "9b17d4b56668a531", "kept": 31, "rejected": 0}
+{"t": "2026-12-10T10:22:26", "event": "validate", "batch": "6a3dfbb31e4387e7", "kept": 26, "rejected": 0}
+{"t": "2026-12-10T10:22:26", "event": "validate", "batch": "32ce672549aea0fb", "kept": 30, "rejected": 1}
+{"t": "2026-12-10T10:22:28", "event": "validate", "batch": "71732fd7939a4d89", "kept": 27, "rejected": 0}
+{"t": "2026-12-10T10:22:29", "event": "validate", "batch": "760054cd8a9f13d3", "kept": 20, "rejected": 0}
+{"t": "2026-12-10T10:22:37", "event": "validate", "batch": "4f0ef8ee121045ed", "kept": 30, "rejected": 0}
+{"t": "2026-12-10T10:22:44", "event": "validate", "batch": "cde5f39b72ca888d", "kept": 33, "rejected": 0}
+{"t": "2026-12-10T10:23:06", "event": "validate", "batch": "cde5f39b72ca888d", "kept": 32, "rejected": 0}
+{"t": "2026-12-10T10:23:30", "event": "validate", "batch": "83852c0476c97061", "kept": 11, "rejected": 0}
+{"t": "2026-12-10T10:23:42", "event": "validate", "batch": "61cdfe8fac9e0305", "kept": 28, "rejected": 1}
+{"t": "2026-12-10T10:23:50", "event": "validate", "batch": "8a095825c5c9b304", "kept": 30, "rejected": 0}
+{"t": "2026-12-10T10:23:56", "event": "validate", "batch": "3304a0b2599fc5f6", "kept": 35, "rejected": 0}
+{"t": "2026-12-10T10:23:56", "event": "validate", "batch": "17305ac1e361e592", "kept": 26, "rejected": 0}
+{"t": "2026-12-10T10:24:01", "event": "validate", "batch": "83013036aa986bc0", "kept": 28, "rejected": 0}
+{"t": "2026-12-10T10:24:05", "event": "validate", "batch": "ba31d25d3dad313b", "kept": 32, "rejected": 0}
+{"t": "2026-12-10T10:24:10", "event": "digest", "digest_hash": "3706c11e0097fa21", "synthesis_current": false}
+{"t": "2026-12-10T10:26:04", "event": "assemble", "opportunities": 16, "dropped": 0, "total": "1587.80"}
+{"t": "2026-12-10T10:26:04", "event": "draft_queue", "todo": ["move-deals-to-bankruptcy-books", "nightly-book-officialization", "daily-dpr-and-origination-pnl-reconciliation", "calpine-daily-nomination-intake"]}
+{"t": "2026-12-10T10:26:51", "event": "check_artifacts", "results": {"calpine-daily-nomination-intake": {"citations": 5, "invalid": [], "ok": true}, "daily-dpr-and-origination-pnl-reconciliation": {"citations": 8, "invalid": [], "ok": true}, "move-deals-to-bankruptcy-books": {"citations": 6, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 4, "invalid": [], "ok": true}}}
+{"t": "2026-12-10T10:26:52", "event": "finalize", "artifacts": ["calpine-daily-nomination-intake", "daily-dpr-and-origination-pnl-reconciliation", "move-deals-to-bankruptcy-books", "nightly-book-officialization"]}
+{"t": "2026-12-10T10:37:11", "event": "ingest", "seconds": 0.35, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T10:37:11", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 0}
+{"t": "2026-12-10T10:37:15", "event": "digest", "digest_hash": "3706c11e0097fa21", "synthesis_current": true}
+{"t": "2026-12-10T10:37:18", "event": "assemble", "opportunities": 16, "dropped": 0, "total": "1587.80"}
+{"t": "2026-12-10T10:37:18", "event": "draft_queue", "todo": []}
+{"t": "2026-12-10T10:37:20", "event": "check_artifacts", "results": {"calpine-daily-nomination-intake": {"citations": 5, "invalid": [], "ok": true}, "daily-dpr-and-origination-pnl-reconciliation": {"citations": 8, "invalid": [], "ok": true}, "move-deals-to-bankruptcy-books": {"citations": 6, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 4, "invalid": [], "ok": true}}}
+{"t": "2026-12-10T10:37:21", "event": "finalize", "artifacts": ["calpine-daily-nomination-intake", "daily-dpr-and-origination-pnl-reconciliation", "move-deals-to-bankruptcy-books", "nightly-book-officialization"]}
+{"t": "2026-12-10T10:44:04", "event": "ingest", "seconds": 0.38, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T10:44:04", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 0}
+{"t": "2026-12-10T10:44:08", "event": "digest", "digest_hash": "3706c11e0097fa21", "synthesis_current": true}
+{"t": "2026-12-10T10:44:11", "event": "assemble", "opportunities": 12, "dropped": 0, "total": "1190.00"}
+{"t": "2026-12-10T10:44:11", "event": "draft_queue", "todo": []}
+{"t": "2026-12-10T10:44:14", "event": "check_artifacts", "results": {"calpine-daily-nomination-intake": {"citations": 5, "invalid": [], "ok": true}, "daily-dpr-and-origination-pnl-reconciliation": {"citations": 8, "invalid": [], "ok": true}, "move-deals-to-bankruptcy-books": {"citations": 6, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 4, "invalid": [], "ok": true}}}
+{"t": "2026-12-10T10:44:14", "event": "finalize", "artifacts": ["calpine-daily-nomination-intake", "daily-dpr-and-origination-pnl-reconciliation", "move-deals-to-bankruptcy-books", "nightly-book-officialization"]}
+{"t": "2026-12-10T10:51:06", "event": "ingest", "seconds": 0.95, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T10:51:06", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 0}
+{"t": "2026-12-10T10:51:09", "event": "digest", "digest_hash": "8a0a37905bf7a6d5", "synthesis_current": false}
+{"t": "2026-12-10T10:53:34", "event": "assemble", "opportunities": 15, "dropped": 0, "total": "1331.95"}
+{"t": "2026-12-10T10:53:35", "event": "draft_queue", "todo": ["bankruptcy-book-deal-moves", "nightly-book-officialization"]}
+{"t": "2026-12-10T10:53:52", "event": "check_artifacts", "results": {"bankruptcy-book-deal-moves": {"citations": 6, "invalid": [], "ok": true}, "calpine-daily-nomination-intake": {"citations": 5, "invalid": [], "ok": true}, "daily-dpr-and-origination-pnl-reconciliation": {"citations": 8, "invalid": [], "ok": true}, "move-deals-to-bankruptcy-books": {"citations": 6, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 5, "invalid": [], "ok": true}}}
+{"t": "2026-12-10T10:53:52", "event": "finalize", "artifacts": ["bankruptcy-book-deal-moves", "calpine-daily-nomination-intake", "daily-dpr-and-origination-pnl-reconciliation", "move-deals-to-bankruptcy-books", "nightly-book-officialization"]}
+{"t": "2026-12-10T11:00:47", "event": "ingest", "seconds": 1.03, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T11:00:48", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 0}
+{"t": "2026-12-10T11:00:51", "event": "digest", "digest_hash": "8a0a37905bf7a6d5", "synthesis_current": true}
+{"t": "2026-12-10T11:00:55", "event": "assemble", "opportunities": 15, "dropped": 0, "total": "1331.95"}
+{"t": "2026-12-10T11:00:55", "event": "draft_queue", "todo": []}
+{"t": "2026-12-10T11:00:57", "event": "check_artifacts", "results": {"bankruptcy-book-deal-moves": {"citations": 6, "invalid": [], "ok": true}, "calpine-daily-nomination-intake": {"citations": 5, "invalid": [], "ok": true}, "daily-dpr-and-origination-pnl-reconciliation": {"citations": 8, "invalid": [], "ok": true}, "move-deals-to-bankruptcy-books": {"citations": 6, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 5, "invalid": [], "ok": true}}}
+{"t": "2026-12-10T11:00:58", "event": "finalize", "artifacts": ["bankruptcy-book-deal-moves", "calpine-daily-nomination-intake", "daily-dpr-and-origination-pnl-reconciliation", "move-deals-to-bankruptcy-books", "nightly-book-officialization"]}
+{"t": "2026-12-10T11:06:38", "event": "ingest", "seconds": 0.29, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-10T11:06:38", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 0}
+{"t": "2026-12-10T11:06:41", "event": "digest", "digest_hash": "8a0a37905bf7a6d5", "synthesis_current": true}
+{"t": "2026-12-10T11:06:45", "event": "assemble", "opportunities": 16, "dropped": 0, "total": "1562.30"}
+{"t": "2026-12-10T11:06:45", "event": "draft_queue", "todo": ["daily-imbalance-check"]}
+{"t": "2026-12-10T11:07:02", "event": "check_artifacts", "results": {"bankruptcy-book-deal-moves": {"citations": 6, "invalid": [], "ok": true}, "calpine-daily-nomination-intake": {"citations": 5, "invalid": [], "ok": true}, "daily-dpr-and-origination-pnl-reconciliation": {"citations": 8, "invalid": [], "ok": true}, "daily-imbalance-check": {"citations": 3, "invalid": [], "ok": true}, "move-deals-to-bankruptcy-books": {"citations": 6, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 5, "invalid": [], "ok": true}}}
+{"t": "2026-12-10T11:07:02", "event": "superseded_artifacts", "moved": ["calpine-daily-nomination-intake", "daily-dpr-and-origination-pnl-reconciliation", "move-deals-to-bankruptcy-books"]}
+{"t": "2026-12-10T11:07:02", "event": "finalize", "artifacts": ["bankruptcy-book-deal-moves", "daily-imbalance-check", "nightly-book-officialization"]}
+{"t": "2026-12-11T13:42:55", "event": "ingest", "seconds": 0.23, "files": 3240, "canonical": 3194, "duplicates": 46, "undated": 3, "undated_detail": {"giron-d/sent/795": "missing", "lokay-m/inbox/74": "implausible_year_2031", "williams-w3/inbox/142": "unparseable"}, "largest": ["farmer-d/logistics/3221", 349596], "skipped": true}
+{"t": "2026-12-11T13:42:55", "event": "batch", "batches": 39, "messages_covered": 3194, "pending": 0}
+{"t": "2026-12-11T13:42:58", "event": "digest", "digest_hash": "8a0a37905bf7a6d5", "synthesis_current": true}
+{"t": "2026-12-11T13:43:02", "event": "assemble", "opportunities": 16, "dropped": 0, "total": "1562.30"}
+{"t": "2026-12-11T13:43:02", "event": "draft_queue", "todo": []}
+{"t": "2026-12-11T13:43:04", "event": "check_artifacts", "results": {"bankruptcy-book-deal-moves": {"citations": 6, "invalid": [], "ok": true}, "daily-imbalance-check": {"citations": 3, "invalid": [], "ok": true}, "nightly-book-officialization": {"citations": 5, "invalid": [], "ok": true}}}
+{"t": "2026-12-11T13:43:05", "event": "finalize", "artifacts": ["bankruptcy-book-deal-moves", "daily-imbalance-check", "nightly-book-officialization"]}

@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./bin/py -m oa:*)",
+      "Bash(./bin/py -m pytest:*)",
+      "Read",
+      "Grep",
+      "Task",
+      "Skill(observe)",
+      "Edit(work/raw/**)",
+      "Edit(work/processes.raw.json)",
+      "Edit(output/artifacts/**)"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Edit(corpus/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/bin/py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_write.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/bin/py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_write.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

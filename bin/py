@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs the first real Python >= 3.11 found: "python" (Windows), then "python3" (Mac/Linux).
+# Skips the Windows Store stub, which exists on PATH but does not run.
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+for p in python python3 py; do
+  if command -v "$p" >/dev/null 2>&1 && "$p" -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then
+    exec "$p" "$@"
+  fi
+done
+echo "No Python 3.11+ found. Install it from python.org (tick 'Add python.exe to PATH')." >&2
+exit 127

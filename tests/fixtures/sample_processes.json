@@ -1,0 +1,100 @@
+{
+ "_note": "HAND-WRITTEN TEST FIXTURE for the deterministic pipeline. Not model output, not a real run.",
+ "digest_hash": "fixture",
+ "processes": [
+  {
+   "id": "meter-flow-mismatch",
+   "name": "Meter flow vs. nomination reconciliation",
+   "description": "Logistics staff notice a meter flowing differently from what was nominated or ticketed, then chase traders, gas control and counterparties by email to find the deal and fix it.",
+   "automation": "Daily job that compares SCADA meter flow to Sitara nominations and opens a ticket with the deal number, counterparty and variance already filled in.",
+   "artifact_type": "sop",
+   "signature": {"subject_regex": "^(re|fw|fwd)?:?\\s*meter\\s*#?\\s*\\d+"},
+   "evidence": [
+    {"message_id": "farmer-d/logistics/1169", "quote": "meter 9687 was flowing approx. 16,000 mmbtu/day.  The nomination is for 24,000 mmbtu/day."},
+    {"message_id": "farmer-d/logistics/2054", "quote": "I have flow at the meter everyday without a deal in Dec.  It is on the UA4 and needs a ticket."},
+    {"message_id": "farmer-d/logistics/2051", "quote": "This issue will blow out our UA4 number, and probably our P & L."}
+   ],
+   "stall": {"evidence": [{"message_id": "farmer-d/logistics/753", "quote": "I cannot for the life of me remember why this sale deal is in there."}]},
+   "minutes_per_occurrence": 30,
+   "minutes_rationale": "each case needs a lookup in Sitara plus 2-3 emails to identify the deal owner",
+   "automatable_share": 0.6,
+   "share_rationale": "detection and ticket creation automate; deciding the correction stays human"
+  },
+  {
+   "id": "calpine-daily-nomination",
+   "name": "Calpine daily gas nomination confirmation",
+   "description": "Calpine sends a nomination as a Word attachment every day; Enron logistics re-keys and confirms it.",
+   "automation": "Parse the attached nomination into Sitara and send the confirmation automatically when volumes and path match the prior day.",
+   "artifact_type": "template",
+   "signature": {"subject_regex": "calpine daily gas nomination"},
+   "evidence": [
+    {"message_id": "farmer-d/logistics/579", "quote": "CALPINE DAILY GAS NOMINATION 1.doc"},
+    {"message_id": "farmer-d/logistics/773", "quote": "<<CALPINE DAILY GAS NOMINATION 1.doc>>"}
+   ],
+   "cadence": {"claimed": "daily", "evidence": [{"message_id": "giron-d/sent/795", "quote": "Same volumes as yesterday, no changes to the path."}]},
+   "minutes_per_occurrence": 10,
+   "minutes_rationale": "open attachment, re-key volumes, reply to confirm",
+   "automatable_share": 0.8,
+   "share_rationale": "unchanged days need no human; changed days still need review"
+  },
+  {
+   "id": "daily-imbalance-check",
+   "name": "Daily imbalance check and sign-off",
+   "description": "A daily imbalance check needs one person's sign-off; staff disagree about who owns it, so numbers get routed through the wrong person.",
+   "automation": "Publish one owner and a backup in a routing rule; the check's numbers go straight to the owner.",
+   "artifact_type": "checklist",
+   "signature": {"subject_regex": "imbalance"},
+   "evidence": [
+    {"message_id": "giron-d/inbox/483", "quote": "anything you send me I have to walk over to him anyway."},
+    {"message_id": "williams-w3/sent_items/526", "quote": "Send him the Tuesday numbers directly and it will move a lot faster."}
+   ],
+   "conflicts": [
+    {"message_id": "giron-d/inbox/483", "quote": "The daily imbalance check is Bill's and has been since the reorg."},
+    {"message_id": "williams-w3/sent_items/526", "quote": "Darron has owned the daily imbalance check since March."}
+   ],
+   "cadence": {"claimed": "daily", "evidence": [{"message_id": "giron-d/inbox/483", "quote": "The daily imbalance check is Bill's"}]},
+   "minutes_per_occurrence": 20,
+   "minutes_rationale": "forwarding and walking numbers to the person with sign-off",
+   "automatable_share": 0.5,
+   "share_rationale": "routing automates; the sign-off itself stays human"
+  },
+  {
+   "id": "monthly-pnl-request",
+   "name": "Monthly natural gas P&L request",
+   "description": "A monthly request for P&L figures is forwarded down a chain of people before anyone answers.",
+   "automation": "Scheduled P&L extract delivered to the requester each month.",
+   "artifact_type": "email",
+   "signature": {"subject_regex": "p\\s*&\\s*l request"},
+   "evidence": [
+    {"message_id": "giron-d/sent/201", "quote": "Please make sure this guy gets what he needs."},
+    {"message_id": "giron-d/sent/317", "quote": "Could you please read this request and get back to Mark with the info ASAP?"}
+   ],
+   "cadence": {"claimed": "monthly", "evidence": [{"message_id": "giron-d/sent/201", "quote": "Monthly Natural Gas P & L Request"}]},
+   "minutes_per_occurrence": 60,
+   "minutes_rationale": "several people forward and assemble figures",
+   "automatable_share": 0.7,
+   "share_rationale": "extract automates; commentary stays human"
+  },
+  {
+   "id": "purchase-requisitions",
+   "name": "Purchase requisitions",
+   "description": "One employee says the purchase requisition process takes half her week.",
+   "signature": {"body_regex": "purchase requisition"},
+   "evidence": [
+    {"message_id": "giron-d/inbox/482", "quote": "the purchase requisition process eats half my week, every single week."}
+   ],
+   "minutes_per_occurrence": 1200, "automatable_share": 0.5
+  },
+  {
+   "id": "invented-process",
+   "name": "A process the model made up",
+   "description": "Both quotes are fabricated; this must be dropped.",
+   "signature": {"subject_regex": "lunch"},
+   "evidence": [
+    {"message_id": "giron-d/inbox/1", "quote": "We spend every Friday reconciling lunch orders by hand."},
+    {"message_id": "giron-d/inbox/2", "quote": "This lunch spreadsheet takes me three hours a week."}
+   ],
+   "minutes_per_occurrence": 30, "automatable_share": 1
+  }
+ ]
+}

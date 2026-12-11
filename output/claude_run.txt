@@ -1,0 +1,125 @@
+I couldn't start the run: the `/observe` skill needs permission, and this session can't show you the approval prompt. Nothing ran, and no files were changed.
+
+Your message reached me as `C:/Program Files/Git/observe`. That's `/observe` with Git Bash's path conversion applied. I took it as a request for the observation run.
+
+To let it run, either:
+
+- **Allow it once:** run `/observe` again in an interactive Claude Code session and approve the prompt.
+- **Allow it permanently:** add this to `.claude/settings.local.json` in the repo, then run `/observe` again:
+  ```json
+  {
+    "permissions": {
+      "allow": ["Skill(observe)"]
+    }
+  }
+  ```
+
+The run is resumable, so it picks up any finished work when it starts.
+You've hit your 5-hour limit · resets 10:10am (Africa/Lagos) · out of usage credits
+The first wave of 8 observers is running. I'm waiting for them to finish before I launch the next wave.
+
+One observer is done. Seven are still running, so I'm waiting for the rest of the wave.
+
+Two observers are done and six are still running. I'm still waiting.
+
+Four observers are done and four are still running. I'm still waiting.
+
+Five observers are done and three are still running. I'm still waiting.
+
+Six observers are done and two are still running (batches 031 and 032). I'm still waiting.
+
+Seven observers are done. Only batch 032 is still running, so I'm waiting for it.
+
+The last wave of 7 observers (batches 033–039) is running. I'm waiting for them to finish.
+
+Batch 039 is done. Six observers are still running, so I'm waiting.
+
+Two of the last seven are done (033 and 039). Five are still running, so I'm waiting.
+
+Three of the last seven are done (033, 037 and 039). Four are still running, so I'm waiting.
+
+Four of the last seven are done (033, 034, 037 and 039). Three are still running, so I'm waiting.
+
+Five of the last seven are done (033, 034, 035, 037 and 039). Batches 036 and 038 are still running, so I'm waiting.
+
+Six of the last seven are done. Only batch 038 is still running, so I'm waiting for it.
+
+The four drafters are running. I'm waiting for them to finish before the gate step.
+
+One of the four drafters is done (book officialization). Three are still running, so I'm waiting.
+
+Two of the four drafters are done. Two are still running, so I'm waiting.
+
+Three of the four drafters are done. One is still running (move-deals-to-bankruptcy-books), so I'm waiting.
+
+The DPR drafter hit a citation-check failure ("0 citations") with em dashes. It passed after the dashes were changed to `--`. The drafter's guess is that `oa/assemble.py` reads files without an explicit encoding, which would misread em dashes on Windows. I'll see whether the gate flags anything else.
+
+I couldn't total the kept and rejected observation counts because the command was blocked. I'm reporting the other figures without them.
+
+- **Batches read:** 39 of 39. None are pending, and 15 of them were observed in this run.
+- **Observations kept / rejected:** not totalled. The per-batch counts are in the `validate` events in `work/run.log`.
+- **Opportunities:** 16, none dropped at assembly.
+- **Total $/month:** $1,587.80.
+- **Artifacts shipped / rejected:** 4 shipped, 0 rejected. All 4 passed the citation check.
+
+The DPR reconciliation drafter's first write failed the citation check with "0 citations". It passed after the drafter replaced the em dashes in the citation lines with `--`. The drafter suspects `oa/assemble.py` reads files without an explicit encoding, which would misread em dashes on Windows. I didn't verify that. Other artifacts may hit the same problem.
+
+Run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
+The run was already complete, so every step was either skipped or confirmed the existing state. Nothing needed re-running.
+
+- **Batches read:** 39 of 39, none pending.
+- **Observations:** 1,114 kept, 16 rejected for bad citations.
+- **Opportunities:** 16, none dropped.
+- **Total:** $1,587.80 per month.
+- **Artifacts:** 4 shipped, 0 rejected.
+
+To view the report, run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
+Everything was already finished from an earlier run, so this run only re-checked and finalized the output.
+
+- **Batches read:** 39 of 39. None are pending.
+- **Observations:** 1,114 kept and 16 rejected for bad citations.
+- **Opportunities:** 12, with none dropped.
+- **Total $/month:** $1,190.00.
+- **Artifacts:** 4 shipped and 0 rejected. All their citations checked out.
+
+Run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
+Both drafters are running in the background. I'll wait for their completion notifications before the gate step.
+
+One drafter has finished. I'm still waiting on the bankruptcy SOP drafter before running the gate.
+
+- **Batches read:** 39, with none pending.
+- **Observations:** 1114 kept, 16 rejected (citation checks).
+- **Opportunities:** 15.
+- **Total $/month:** $1331.95, the figure `assemble` printed. `status` doesn't print a dollar total.
+- **Artifacts:** 5 shipped, 0 rejected. Only 2 were drafted in this run; the other 3 were already in `output/artifacts/` and passed the check again.
+
+Run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
+The run finished. Every step was already up to date, so no new subagents ran.
+
+- **Batches read:** 39 of 39, covering 3,194 messages.
+- **Observations:** 1,114 kept and 16 rejected for bad citations.
+- **Opportunities:** 15.
+- **Total $/month:** 1331.95, as printed by `assemble`.
+- **Artifacts:** 5 shipped. 0 were rejected, and all citations checked out.
+
+Run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
+
+Two of the five artifacts are named `bankruptcy-book-deal-moves` and `move-deals-to-bankruptcy-books`. They may cover the same process, but I didn't check.
+The run finished. Nothing was pending from earlier, so I only had to draft one new artifact.
+
+1. **Batches read:** 39 of 39 are done and none are pending.
+2. **Observations:** 1114 kept and 16 rejected for bad citations.
+3. **Opportunities:** 16 assembled, with none dropped.
+4. **Total $/month:** $1562.30, as printed by `assemble`.
+5. **Artifacts:** 3 shipped (`bankruptcy-book-deal-moves`, `daily-imbalance-check`, `nightly-book-officialization`) and 0 rejected. Finalize moved three older artifacts out as superseded: `calpine-daily-nomination-intake`, `daily-dpr-and-origination-pnl-reconciliation` and `move-deals-to-bankruptcy-books`.
+
+Run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
+Everything was already finished from an earlier run, so this run did no new work.
+
+- **Batches read:** 39 done, 0 pending.
+- **Observations:** 1114 kept, 16 rejected for citation failures.
+- **Opportunities:** 16.
+- **Total $/month:** 1562.30.
+- **Artifacts:** 3 shipped, 0 rejected. The draft queue was empty, and all 3 passed the citation check.
+
+Run `./bin/py -m oa serve` and open http://127.0.0.1:8765.
